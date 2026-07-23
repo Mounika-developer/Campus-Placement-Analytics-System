@@ -1,0 +1,1198 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Recommendations
+{% endblock %}
+
+{% block content %}
+
+<main class="main-content">
+
+    <!-- ================= HEADER ================= -->
+
+    <section class="dashboard-header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <h1 class="fw-bold mb-1">
+                Recommendations
+            </h1>
+
+            <p class="text-body-secondary mb-0">
+                AI-powered suggestions to improve placements and student readiness.
+            </p>
+        </div>
+
+        <button class="btn btn-primary px-4 py-2">
+            <i class="bi bi-magic me-2"></i>
+            Generate Recommendations
+        </button>
+
+    </section>
+
+
+
+    <!-- ================= TOP STATISTICS ================= -->
+
+    <section class="statistics-cards mb-4">
+
+        <div class="row g-3">
+
+            <!-- Students At Risk -->
+
+            <div class="col-xxl-2 col-xl-4 col-lg-4 col-md-6">
+
+                <div class="card h-100">
+
+                    <div class="card-body">
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <div class="icons danger">
+
+                                <i class="bi bi-person-fill-exclamation fs-2"></i>
+
+                            </div>
+
+                            <div>
+
+                                <small class="text-muted">
+                                    Students at Risk
+                                </small>
+
+                                <h2 class="fw-bold mb-1">
+                                    120
+                                </h2>
+
+                                <small class="text-danger">
+                                    ↑ 15 this month
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Best Branch -->
+
+            <div class="col-xxl-2 col-xl-4 col-lg-4 col-md-6">
+
+                <div class="card h-100">
+
+                    <div class="card-body">
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <div class="icons success text-center">
+
+                                <i class="bi bi-trophy-fill fs-2"></i>
+
+                            </div>
+
+                            <div>
+
+                                <small class="text-muted">
+                                    Best Hiring Branch
+                                </small>
+
+                                <h2 class="fw-bold mb-1">
+                                    AIML
+                                </h2>
+
+                                <small class="text-success">
+                                    76% Placement Rate
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Skill Gap -->
+
+            <div class="col-xxl-2 col-xl-4 col-lg-4 col-md-6">
+
+                <div class="card h-100">
+
+                    <div class="card-body">
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <div class="icons warning text-center">
+
+                                <i class="bi bi-lightbulb-fill fs-2"></i>
+
+                            </div>
+
+                            <div>
+
+                                <small class="text-muted">
+                                    Skill Gap
+                                </small>
+
+                                <h2 class="fw-bold mb-1">
+                                    DSA
+                                </h2>
+
+                                <small class="text-warning">
+                                    72% Students Affected
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Best Recruiter -->
+
+            <div class="col-xxl-2 col-xl-4 col-lg-4 col-md-6">
+
+                <div class="card h-100 ">
+
+                    <div class="card-body">
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <div class="icons primary text-center">
+
+                                <i class="bi bi-buildings-fill fs-2"></i>
+
+                            </div>
+
+                            <div>
+
+                                <small class="text-muted">
+                                    Best Recruiter
+                                </small>
+
+                                <h2 class="fw-bold mb-1">
+                                    TCS
+                                </h2>
+
+                                <small class="text-primary">
+                                    180 Students Placed
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Upcoming Drives -->
+
+            <div class="col-xxl-2 col-xl-4 col-lg-4 col-md-6">
+
+                <div class="card h-100">
+
+                    <div class="card-body">
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <div class="icons purple">
+
+                                <i class="bi bi-calendar-event-fill fs-2"></i>
+
+                            </div>
+
+                            <div>
+
+                                <small class="text-muted">
+                                    Upcoming Drives
+                                </small>
+
+                                <h2 class="fw-bold mb-1">
+                                    5
+                                </h2>
+
+                                <small class="text-primary">
+                                    This Month
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Success Score -->
+
+            <div class="col-xxl-2 col-xl-4 col-lg-4 col-md-6">
+
+                <div class="card h-100">
+
+                    <div class="card-body">
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <div class="icons info">
+
+                                <i class="bi bi-star-fill fs-2"></i>
+
+                            </div>
+
+                            <div>
+
+                                <small class="text-muted">
+                                    Success Score
+                                </small>
+
+                                <h2 class="fw-bold mb-1">
+                                    82%
+                                </h2>
+
+                                <small class="text-success">
+                                    ↑ 6% this month
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================== ROW 2 ===================== -->
+
+<section class="mb-4">
+
+    <div class="row g-3">
+
+        <!-- ================= AI RECOMMENDATIONS ================= -->
+
+        <div class="col-xl-4">
+
+            <div class="card h-100">
+
+                <div class="card-header bg-white border-0">
+                    <h5 class="fw-bold mb-0">
+                        AI Recommendations (Priority Actions)
+                    </h5>
+                </div>
+
+                <div class="card-body d-flex flex-column gap-3">
+
+                    <!-- HIGH -->
+
+                    <div class="recommend-card high">
+
+                        <div class="d-flex align-items-start">
+
+                            <div class="recommend-icon text-danger">
+                                <i class="bi bi-exclamation-circle-fill"></i>
+                            </div>
+
+                            <div class="ms-3 flex-grow-1">
+
+                                <h6 class="text-danger fw-bold mb-1">
+                                    High Priority
+                                </h6>
+
+                                <p class="mb-0 small">
+                                    Increase DSA training for ECE students.
+                                    <br>
+                                    Low problem-solving skills detected.
+                                </p>
+
+                            </div>
+
+                            <i class="bi bi-chevron-right text-danger"></i>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MEDIUM -->
+
+                    <div class="recommend-card medium">
+
+                        <div class="d-flex align-items-start">
+
+                            <div class="recommend-icon text-warning">
+                                <i class="bi bi-exclamation-triangle-fill"></i>
+                            </div>
+
+                            <div class="ms-3 flex-grow-1">
+
+                                <h6 class="text-warning fw-bold mb-1">
+                                    Medium Priority
+                                </h6>
+
+                                <p class="mb-0 small">
+                                    Conduct Mock Interviews
+                                    for IT and CSE students.
+                                </p>
+
+                            </div>
+
+                            <i class="bi bi-chevron-right text-warning"></i>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LOW -->
+
+                    <div class="recommend-card low">
+
+                        <div class="d-flex align-items-start">
+
+                            <div class="recommend-icon text-success">
+                                <i class="bi bi-check-circle-fill"></i>
+                            </div>
+
+                            <div class="ms-3 flex-grow-1">
+
+                                <h6 class="text-success fw-bold mb-1">
+                                    Low Priority
+                                </h6>
+
+                                <p class="mb-0 small">
+                                    Invite more Product-Based companies
+                                    for better opportunities.
+                                </p>
+
+                            </div>
+
+                            <i class="bi bi-chevron-right text-success"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= STUDENT TABLE ================= -->
+
+        <div class="col-xl-5">
+
+            <div class="card h-100">
+
+                <div class="card-header bg-white border-0">
+
+                    <h5 class="fw-bold mb-0">
+                        Student Recommendations
+                    </h5>
+
+                </div>
+
+                <div class="card-body p-0">
+
+                    <div class="table-responsive">
+
+                        <table class="table align-middle table-hover mb-0">
+
+                            <thead>
+
+                            <tr>
+
+                                <th>Student</th>
+                                <th>Branch</th>
+                                <th>Weak Skill</th>
+                                <th>Action</th>
+                                <th>Priority</th>
+                                <th></th>
+
+                            </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                            <tr>
+
+                                <td class="text-nowrap">
+
+                                    <img src="{% static 'images/profile/user1.jpg' %}"
+                                         class="student-photo me-2">
+
+                                    Rahul Verma
+
+                                </td>
+
+                                <td>ECE</td>
+
+                                <td>DSA</td>
+
+                                <td>Join DSA Bootcamp</td>
+
+                                <td>
+
+                                    <span class="badge bg-danger-subtle text-danger">
+                                        High
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <button class="btn btn-sm btn-outline-primary">
+
+                                        <i class="bi bi-eye"></i>
+
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td class="text-nowrap">
+
+                                    <img src="{% static 'images/profile/user2.jpg' %}"
+                                         class="student-photo me-2">
+
+                                    Sneha Reddy
+
+                                </td>
+
+                                <td>CSE</td>
+
+                                <td>Communication</td>
+
+                                <td>Mock Interview</td>
+
+                                <td>
+
+                                    <span class="badge bg-warning-subtle text-warning">
+
+                                        Medium
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <button class="btn btn-sm btn-outline-primary">
+
+                                        <i class="bi bi-eye"></i>
+
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td class="text-nowrap">
+
+                                    <img src="{% static 'images/profile/user3.jpg' %}"
+                                         class="student-photo me-2">
+
+                                    Aman Kumar
+
+                                </td>
+
+                                <td>AIML</td>
+
+                                <td>Resume</td>
+
+                                <td>Resume Review</td>
+
+                                <td>
+
+                                    <span class="badge bg-success-subtle text-success">
+
+                                        Low
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <button class="btn btn-sm btn-outline-primary">
+
+                                        <i class="bi bi-eye"></i>
+
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer bg-white text-center">
+
+                    <a href="#" class="text-decoration-none">
+
+                        View All Students
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= COMPANY MATCH ================= -->
+
+        <div class="col-xl-3">
+
+            <div class="card h-100">
+
+                <div class="card-header bg-white border-0">
+
+                    <h5 class="fw-bold mb-0">
+
+                        Company Match Suggestions
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body d-flex flex-column gap-3">
+
+                    <!-- Google -->
+
+                    <div class="company-card">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+
+                                <h6 class="fw-bold mb-1">
+
+                                    Google
+
+                                </h6>
+
+                                <small class="text-muted">
+
+                                    Matches with 35 Students
+
+                                </small>
+
+                            </div>
+
+                            <button class="btn btn-outline-primary btn-sm">
+
+                                View
+
+                            </button>
+
+                        </div>
+
+                        <div class="progress mt-3" style="height:6px">
+
+                            <div class="progress-bar bg-success"
+                                 style="width:92%"></div>
+
+                        </div>
+
+                        <small class="text-muted">
+
+                            92% Match
+
+                        </small>
+
+                    </div>
+
+
+                    <!-- Microsoft -->
+
+                    <div class="company-card">
+
+                        <div class="d-flex justify-content-between">
+
+                            <div>
+
+                                <h6 class="fw-bold mb-1">
+
+                                    Microsoft
+
+                                </h6>
+
+                                <small class="text-muted">
+
+                                    Matches with 21 Students
+
+                                </small>
+
+                            </div>
+
+                            <button class="btn btn-outline-primary btn-sm">
+
+                                View
+
+                            </button>
+
+                        </div>
+
+                        <div class="progress mt-3" style="height:6px">
+
+                            <div class="progress-bar bg-success"
+                                 style="width:88%"></div>
+
+                        </div>
+
+                        <small class="text-muted">
+
+                            88% Match
+
+                        </small>
+
+                    </div>
+
+
+                    <!-- TCS -->
+
+                    <div class="company-card">
+
+                        <div class="d-flex justify-content-between">
+
+                            <div>
+
+                                <h6 class="fw-bold mb-1">
+
+                                    TCS
+
+                                </h6>
+
+                                <small class="text-muted">
+
+                                    Matches with 180 Students
+
+                                </small>
+
+                            </div>
+
+                            <button class="btn btn-outline-primary btn-sm">
+
+                                View
+
+                            </button>
+
+                        </div>
+
+                        <div class="progress mt-3" style="height:6px">
+
+                            <div class="progress-bar bg-success"
+                                 style="width:85%"></div>
+
+                        </div>
+
+                        <small class="text-muted">
+
+                            85% Match
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer bg-white text-center">
+
+                    <a href="#" class="text-decoration-none">
+
+                        View All Companies
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================== ROW 3 ===================== -->
+
+<section class="mb-4">
+
+    <div class="row g-3">
+
+        <!-- ================= Skill Gap Analysis ================= -->
+
+        <div class="col-xl-3 col-lg-6">
+
+            <div class="card h-100">
+
+                <div class="card-header bg-white border-0">
+                    <h5 class="fw-bold mb-0">
+                        Skill Gap Analysis
+                    </h5>
+                </div>
+
+                <div class="card-body">
+
+                    <!-- Python -->
+
+                    <div class="mb-4">
+
+                        <div class="d-flex justify-content-between mb-2">
+
+                            <span>Python</span>
+
+                            <strong>85%</strong>
+
+                        </div>
+
+                        <div class="progress">
+
+                            <div class="progress-bar bg-primary"
+                                 style="width:85%"></div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- DSA -->
+
+                    <div class="mb-4">
+
+                        <div class="d-flex justify-content-between mb-2">
+
+                            <span>DSA</span>
+
+                            <strong>72%</strong>
+
+                        </div>
+
+                        <div class="progress">
+
+                            <div class="progress-bar bg-primary"
+                                 style="width:72%"></div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SQL -->
+
+                    <div class="mb-4">
+
+                        <div class="d-flex justify-content-between mb-2">
+
+                            <span>SQL</span>
+
+                            <strong>60%</strong>
+
+                        </div>
+
+                        <div class="progress">
+
+                            <div class="progress-bar bg-primary"
+                                 style="width:60%"></div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Communication -->
+
+                    <div class="mb-4">
+
+                        <div class="d-flex justify-content-between mb-2">
+
+                            <span>Communication</span>
+
+                            <strong>45%</strong>
+
+                        </div>
+
+                        <div class="progress">
+
+                            <div class="progress-bar bg-primary"
+                                 style="width:45%"></div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Aptitude -->
+
+                    <div>
+
+                        <div class="d-flex justify-content-between mb-2">
+
+                            <span>Aptitude</span>
+
+                            <strong>40%</strong>
+
+                        </div>
+
+                        <div class="progress">
+
+                            <div class="progress-bar bg-primary"
+                                 style="width:40%"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer bg-white text-center">
+
+                    <a href="#" class="text-decoration-none">
+
+                        View Detailed Analysis
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= Branch Suggestions ================= -->
+
+        <div class="col-xl-4 col-lg-6">
+
+            <div class="card h-100">
+
+                <div class="card-header bg-white border-0">
+
+                    <h5 class="fw-bold mb-0">
+
+                        Branch-wise Suggestions
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body d-flex flex-column gap-3">
+
+                    <div class="branch-card bg-success-subtle">
+
+                        <h6 class="text-success fw-bold">AIML</h6>
+
+                        <p class="small mb-1">
+                            Excellent placement rate.
+                        </p>
+
+                        <small>
+                            Invite more Product Companies.
+                        </small>
+
+                    </div>
+
+                    <div class="branch-card bg-danger-subtle">
+
+                        <h6 class="text-danger fw-bold">ECE</h6>
+
+                        <p class="small mb-1">
+                            Lowest placement ratio.
+                        </p>
+
+                        <small>
+
+                            • Aptitude Sessions<br>
+
+                            • DSA Bootcamp<br>
+
+                            • Resume Workshops
+
+                        </small>
+
+                    </div>
+
+                    <div class="branch-card bg-primary-subtle">
+
+                        <h6 class="text-primary fw-bold">IT</h6>
+
+                        <p class="small mb-1">
+                            Good placement trend.
+                        </p>
+
+                        <small>
+
+                            Conduct GD & Mock Interviews.
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer bg-white text-center">
+
+                    <a href="#" class="text-decoration-none">
+
+                        View Branch Analysis
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= Student Tasks ================= -->
+
+        <div class="col-xl-3 col-lg-6">
+
+            <div class="card h-100">
+
+                <div class="card-header bg-white border-0">
+
+                    <h5 class="fw-bold mb-0">
+
+                        Upcoming Student Tasks
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="form-check mb-3">
+
+                        <input class="form-check-input" type="checkbox">
+
+                        <label class="form-check-label">
+
+                            Complete Resume
+
+                            <small class="text-muted float-end">
+
+                                20 May
+
+                            </small>
+
+                        </label>
+
+                    </div>
+
+                    <div class="form-check mb-3">
+
+                        <input class="form-check-input" type="checkbox">
+
+                        <label class="form-check-label">
+
+                            Attend Mock Interview
+
+                            <small class="text-muted float-end">
+
+                                22 May
+
+                            </small>
+
+                        </label>
+
+                    </div>
+
+                    <div class="form-check mb-3">
+
+                        <input class="form-check-input" type="checkbox">
+
+                        <label class="form-check-label">
+
+                            Update LinkedIn
+
+                            <small class="text-muted float-end">
+
+                                25 May
+
+                            </small>
+
+                        </label>
+
+                    </div>
+
+                    <div class="form-check mb-3">
+
+                        <input class="form-check-input" type="checkbox">
+
+                        <label class="form-check-label">
+
+                            Register for TCS Drive
+
+                            <small class="text-muted float-end">
+
+                                28 May
+
+                            </small>
+
+                        </label>
+
+                    </div>
+
+                    <div class="form-check">
+
+                        <input class="form-check-input" type="checkbox">
+
+                        <label class="form-check-label">
+
+                            Complete DSA Test
+
+                            <small class="text-muted float-end">
+
+                                30 May
+
+                            </small>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer bg-white text-center">
+
+                    <a href="#" class="text-decoration-none">
+
+                        View All Tasks
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= Quick Actions ================= -->
+
+        <div class="col-xl-2 col-lg-6">
+
+            <div class="card h-100">
+
+                <div class="card-header bg-white border-0">
+
+                    <h5 class="fw-bold mb-0">
+
+                        Quick Actions
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body d-grid gap-3">
+
+                    <button class="btn btn-outline-primary text-start">
+
+                        <i class="bi bi-calendar-event me-2"></i>
+
+                        Schedule Workshop
+
+                    </button>
+
+                    <button class="btn btn-outline-success text-start">
+
+                        <i class="bi bi-bell me-2"></i>
+
+                        Send Notification
+
+                    </button>
+
+                    <button class="btn btn-outline-secondary text-start">
+
+                        <i class="bi bi-file-earmark-text me-2"></i>
+
+                        Generate Report
+
+                    </button>
+
+                    <button class="btn btn-outline-warning text-start">
+
+                        <i class="bi bi-person-workspace me-2"></i>
+
+                        Assign Mentor
+
+                    </button>
+
+                    <button class="btn btn-outline-info text-start">
+
+                        <i class="bi bi-building-add me-2"></i>
+
+                        Add Company
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock %}

@@ -1,0 +1,1356 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Reports
+{% endblock %}
+
+{% block content %}
+
+<main class="main-content">
+
+<!-- ================= HEADER ================= -->
+
+<section class="dashboard-header d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h1 class="fw-bold mb-1">
+            Reports
+        </h1>
+
+        <p class="text-body-secondary mb-0">
+            Generate and analyze placement reports to track performance and insights.
+        </p>
+
+    </div>
+
+    <button class="btn btn-primary">
+
+        <i class="bi bi-download me-2"></i>
+
+        Export Reports
+
+    </button>
+
+</section>
+
+
+
+<!-- ================= KPI CARDS ================= -->
+
+<section class="statistics-cards mb-4">
+
+<div class="row g-3">
+
+<!-- Card 1 -->
+
+<div class="col-xl col-lg-4 col-md-6">
+
+<div class="card h-100">
+
+<div class="card-body">
+
+<div class="d-flex align-items-center gap-3">
+
+<div class="icons report-total">
+
+<i class="bi bi-file-earmark-text-fill fs-2"></i>
+
+</div>
+
+<div>
+
+<h6 class="card-title mb-1">
+Total Reports
+</h6>
+
+<h2 class="fw-bold mb-1">
+24
+</h2>
+
+<p class="text-success small mb-0">
+
+<i class="bi bi-arrow-up"></i>
+
+4 this month
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- Card 2 -->
+
+<div class="col-xl col-lg-4 col-md-6">
+
+<div class="card h-100">
+
+<div class="card-body">
+
+<div class="d-flex align-items-center gap-3">
+
+<div class="icons report-generated">
+
+<i class="bi bi-bar-chart-fill fs-2"></i>
+
+</div>
+
+<div>
+
+<h6 class="card-title mb-1">
+
+Reports Generated
+
+</h6>
+
+<h2 class="fw-bold mb-1">
+
+18
+
+</h2>
+
+<p class="text-success small mb-0">
+
+<i class="bi bi-arrow-up"></i>
+
+3 this month
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- Card 3 -->
+
+<div class="col-xl col-lg-4 col-md-6">
+
+<div class="card h-100">
+
+<div class="card-body">
+
+<div class="d-flex align-items-center gap-3">
+
+<div class="icons report-download">
+
+<i class="bi bi-download fs-2"></i>
+
+</div>
+
+<div>
+
+<h6 class="card-title mb-1">
+
+Downloads
+
+</h6>
+
+<h2 class="fw-bold mb-1">
+
+156
+
+</h2>
+
+<p class="text-success small mb-0">
+
+<i class="bi bi-arrow-up"></i>
+
+28 this month
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- Card 4 -->
+
+<div class="col-xl col-lg-4 col-md-6">
+
+<div class="card h-100">
+
+<div class="card-body">
+
+<div class="d-flex align-items-center gap-3">
+
+<div class="icons report-view">
+
+<i class="bi bi-eye-fill fs-2"></i>
+
+</div>
+
+<div>
+
+<h6 class="card-title mb-1">
+
+Views
+
+</h6>
+
+<h2 class="fw-bold mb-1">
+
+342
+
+</h2>
+
+<p class="text-success small mb-0">
+
+<i class="bi bi-arrow-up"></i>
+
+42 this month
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- Card 5 -->
+
+<div class="col-xl col-lg-4 col-md-6">
+
+<div class="card h-100">
+
+<div class="card-body">
+
+<div class="d-flex align-items-center gap-3">
+
+<div class="icons report-schedule">
+
+<i class="bi bi-calendar-check-fill fs-2"></i>
+
+</div>
+
+<div>
+
+<h6 class="card-title mb-1">
+
+Scheduled Reports
+
+</h6>
+
+<h2 class="fw-bold mb-1">
+
+6
+
+</h2>
+
+<p class="text-primary small mb-0">
+
+Next: 20 May 2025
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= MAIN CONTENT ROW ================= -->
+
+<section>
+
+<div class="row">
+
+    <!-- LEFT SIDEBAR -->
+
+    <div class="col-lg-3 mb-4">
+
+        <!-- FILTER CARD -->
+
+        <div class="card mb-4">
+
+            <div class="card-header bg-white border-0">
+
+                <h5 class="fw-bold mb-0">
+                    Filters
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <form>
+
+                    <!-- Report Type -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Report Type
+                        </label>
+
+                        <select class="form-select">
+
+                            <option>All Types</option>
+                            <option>Placement Summary</option>
+                            <option>Company Wise</option>
+                            <option>Branch Performance</option>
+                            <option>Student Performance</option>
+                            <option>Salary Analysis</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Branch -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+
+                            Branch
+
+                        </label>
+
+                        <select class="form-select">
+
+                            <option>All Branches</option>
+
+                            <option>CSE</option>
+
+                            <option>AIML</option>
+
+                            <option>AIDS</option>
+
+                            <option>ECE</option>
+
+                            <option>EEE</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Date -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+
+                            Date Range
+
+                        </label>
+
+                        <input
+                        type="text"
+                        class="form-control"
+                        value="01 May 2025 - 31 May 2025">
+
+                    </div>
+
+
+                    <!-- Generated By -->
+
+                    <div class="mb-4">
+
+                        <label class="form-label fw-semibold">
+
+                            Generated By
+
+                        </label>
+
+                        <select class="form-select">
+
+                            <option>All Users</option>
+
+                            <option>Admin</option>
+
+                            <option>Placement Officer</option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <div class="d-grid gap-2">
+
+                        <button class="btn btn-primary">
+
+                            Apply Filters
+
+                        </button>
+
+                        <button
+                        class="btn btn-outline-secondary">
+
+                            Reset
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- QUICK REPORTS -->
+
+        <div class="card mb-4">
+
+            <div class="card-header bg-white border-0">
+
+                <h5 class="fw-bold mb-0">
+
+                    Quick Reports
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="d-grid gap-2">
+
+                    <button class="btn btn-light text-start">
+
+                        <i class="bi bi-file-earmark-text text-primary me-2"></i>
+
+                        Placement Summary
+
+                    </button>
+
+
+                    <button class="btn btn-light text-start">
+
+                        <i class="bi bi-building text-success me-2"></i>
+
+                        Company Wise Report
+
+                    </button>
+
+
+                    <button class="btn btn-light text-start">
+
+                        <i class="bi bi-bar-chart text-info me-2"></i>
+
+                        Branch Performance
+
+                    </button>
+
+
+                    <button class="btn btn-light text-start">
+
+                        <i class="bi bi-person-lines-fill text-warning me-2"></i>
+
+                        Student Performance
+
+                    </button>
+
+
+                    <button class="btn btn-light text-start">
+
+                        <i class="bi bi-calendar-event text-danger me-2"></i>
+
+                        Drive Analysis
+
+                    </button>
+
+                </div>
+
+
+                <hr>
+
+                <button class="btn btn-outline-primary w-100">
+
+                    <i class="bi bi-plus-circle me-2"></i>
+
+                    Create Custom Report
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- REPORT SCHEDULE -->
+
+        <div class="card">
+
+            <div class="card-header bg-white border-0">
+
+                <h5 class="fw-bold mb-0">
+
+                    Report Schedule
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <small class="text-muted">
+
+                    Next Report
+
+                </small>
+
+                <h6 class="fw-bold mt-2">
+
+                    Placement Summary
+
+                </h6>
+
+                <p class="text-muted mb-3">
+
+                    20 May 2025
+
+                    <br>
+
+                    09:00 AM
+
+                </p>
+
+
+                <button class="btn btn-primary w-100">
+
+                    <i class="bi bi-calendar-event me-2"></i>
+
+                    Schedule Report
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- CENTER CONTENT STARTS HERE -->
+
+    <div class="col-lg-6">
+        <!-- ================= CENTER REPORTS SECTION ================= -->
+
+<div class="card h-100">
+
+    <!-- Header -->
+
+    <div class="card-header bg-white border-0">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+            <h5 class="fw-bold mb-0">
+                All Reports
+            </h5>
+
+            <div class="d-flex gap-2">
+
+                <div class="input-group">
+
+                    <span class="input-group-text bg-white">
+                        <i class="bi bi-search"></i>
+                    </span>
+
+                    <input
+                    type="search"
+                    class="form-control"
+                    placeholder="Search reports...">
+
+                </div>
+
+                <button class="btn btn-outline-primary">
+
+                    <i class="bi bi-download me-2"></i>
+
+                    Export All
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TABLE -->
+
+    <div class="card-body p-1">
+
+        <div class="table-responsive">
+
+            <table class="table align-middle table-hover mb-0">
+
+                <thead class="table-light">
+
+                <tr>
+
+                    <th>Report</th>
+
+                    <th>Type</th>
+
+                    <th>Branch</th>
+
+                    <th>Generated By</th>
+
+                    <th>Date</th>
+
+                    <th>Size</th>
+
+                    <th class="text-center">Actions</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <!-- Row -->
+
+                <tr>
+
+                    <td>
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <div class="icons student">
+
+                                <i class="bi bi-file-earmark-text"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h6 class="mb-1">
+
+                                    Placement Summary Report
+
+                                </h6>
+
+                                <small class="text-muted">
+
+                                    Overall placement statistics
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge text-bg-primary">
+
+                            Summary
+
+                        </span>
+
+                    </td>
+
+                    <td>All Branches</td>
+
+                    <td>Admin</td>
+
+                    <td>
+
+                        18 May 2025
+
+                        <br>
+
+                        <small class="text-muted">
+
+                            10:30 AM
+
+                        </small>
+
+                    </td>
+
+                    <td>2.4 MB</td>
+
+                    <td>
+
+                        <div class="d-flex justify-content-center gap-2">
+
+                            <button class="btn btn-sm btn-outline-primary">
+
+                                <i class="bi bi-eye"></i>
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-success">
+
+                                <i class="bi bi-download"></i>
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-secondary">
+
+                                <i class="bi bi-three-dots"></i>
+
+                            </button>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+
+                <!-- Row -->
+
+                <tr>
+
+                    <td>
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <div class="icons placed">
+
+                                <i class="bi bi-building"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h6 class="mb-1">
+
+                                    Company Wise Analysis
+
+                                </h6>
+
+                                <small class="text-muted">
+
+                                    Company placement analysis
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge text-bg-success">
+
+                            Company
+
+                        </span>
+
+                    </td>
+
+                    <td>All Branches</td>
+
+                    <td>Admin</td>
+
+                    <td>
+
+                        17 May 2025
+
+                        <br>
+
+                        <small class="text-muted">
+
+                            04:15 PM
+
+                        </small>
+
+                    </td>
+
+                    <td>1.8 MB</td>
+
+                    <td>
+
+                        <div class="d-flex justify-content-center gap-2">
+
+                            <button class="btn btn-sm btn-outline-primary">
+
+                                <i class="bi bi-eye"></i>
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-success">
+
+                                <i class="bi bi-download"></i>
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-secondary">
+
+                                <i class="bi bi-three-dots"></i>
+
+                            </button>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+
+                <!-- Row -->
+
+                <tr>
+
+                    <td>
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <div class="icons cgpa">
+
+                                <i class="bi bi-bar-chart"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h6 class="mb-1">
+
+                                    Branch Performance Report
+
+                                </h6>
+
+                                <small class="text-muted">
+
+                                    Branch placement report
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge text-bg-info">
+
+                            Branch
+
+                        </span>
+
+                    </td>
+
+                    <td>All Branches</td>
+
+                    <td>Admin</td>
+
+                    <td>
+
+                        16 May 2025
+
+                    </td>
+
+                    <td>2.1 MB</td>
+
+                    <td>
+
+                        <div class="d-flex justify-content-center gap-2">
+
+                            <button class="btn btn-sm btn-outline-primary">
+
+                                <i class="bi bi-eye"></i>
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-success">
+
+                                <i class="bi bi-download"></i>
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-secondary">
+
+                                <i class="bi bi-three-dots"></i>
+
+                            </button>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+
+                <!-- Row -->
+
+                <tr>
+
+                    <td>
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <div class="icons not-placed">
+
+                                <i class="bi bi-person-lines-fill"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h6 class="mb-1">
+
+                                    Student Performance Report
+
+                                </h6>
+
+                                <small class="text-muted">
+
+                                    Student analysis
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge text-bg-warning">
+
+                            Student
+
+                        </span>
+
+                    </td>
+
+                    <td>AIML</td>
+
+                    <td>Placement Officer</td>
+
+                    <td>15 May 2025</td>
+
+                    <td>3.2 MB</td>
+
+                    <td>
+
+                        <div class="d-flex justify-content-center gap-2">
+
+                            <button class="btn btn-sm btn-outline-primary">
+
+                                <i class="bi bi-eye"></i>
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-success">
+
+                                <i class="bi bi-download"></i>
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-secondary">
+
+                                <i class="bi bi-three-dots"></i>
+
+                            </button>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <div class="card-footer bg-white">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+            <small class="text-muted">
+
+                Showing 1 to 8 of 24 reports
+
+            </small>
+
+            <nav>
+
+                <ul class="pagination pagination-sm mb-0">
+
+                    <li class="page-item disabled">
+
+                        <a class="page-link">
+
+                            Previous
+
+                        </a>
+
+                    </li>
+
+                    <li class="page-item active">
+
+                        <a class="page-link">1</a>
+
+                    </li>
+
+                    <li class="page-item">
+
+                        <a class="page-link">2</a>
+
+                    </li>
+
+                    <li class="page-item">
+
+                        <a class="page-link">3</a>
+
+                    </li>
+
+                    <li class="page-item">
+
+                        <a class="page-link">
+
+                            Next
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- RIGHT SIDEBAR STARTS -->
+
+<div class="col-lg-3">
+    <!-- ================= RIGHT SIDEBAR ================= -->
+
+<!-- Report Analytics -->
+
+<div class="card mb-4">
+
+    <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
+
+        <h5 class="fw-bold mb-0">
+            Report Analytics
+        </h5>
+
+        <select class="form-select form-select-sm w-auto">
+            <option>This Month</option>
+            <option>Last Month</option>
+            <option>This Year</option>
+        </select>
+
+    </div>
+
+    <div class="card-body text-center">
+
+        <!-- Replace this with Chart.js later -->
+
+        <div class="rounded-circle border border-4 border-primary mx-auto d-flex align-items-center justify-content-center"
+             style="width:170px;height:170px;">
+
+            <div>
+
+                <h2 class="fw-bold mb-0">24</h2>
+
+                <small class="text-muted">
+                    Total Reports
+                </small>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="row text-start">
+
+            <div class="col-8">Summary</div>
+            <div class="col-4 text-end">8 (33%)</div>
+
+            <div class="col-8">Company</div>
+            <div class="col-4 text-end">6 (25%)</div>
+
+            <div class="col-8">Branch</div>
+            <div class="col-4 text-end">4 (17%)</div>
+
+            <div class="col-8">Student</div>
+            <div class="col-4 text-end">3 (13%)</div>
+
+            <div class="col-8">Others</div>
+            <div class="col-4 text-end">3 (12%)</div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- Top Downloads -->
+
+<div class="card mb-4">
+
+    <div class="card-header bg-white border-0">
+
+        <h5 class="fw-bold mb-0">
+            Top Report Downloads
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <ol class="list-group list-group-numbered">
+
+            <li class="list-group-item d-flex justify-content-between">
+
+                Placement Summary
+
+                <span class="text-muted">
+
+                    45
+
+                </span>
+
+            </li>
+
+            <li class="list-group-item d-flex justify-content-between">
+
+                Company Wise Analysis
+
+                <span class="text-muted">
+
+                    32
+
+                </span>
+
+            </li>
+
+            <li class="list-group-item d-flex justify-content-between">
+
+                Branch Performance
+
+                <span class="text-muted">
+
+                    28
+
+                </span>
+
+            </li>
+
+            <li class="list-group-item d-flex justify-content-between">
+
+                Student Performance
+
+                <span class="text-muted">
+
+                    22
+
+                </span>
+
+            </li>
+
+            <li class="list-group-item d-flex justify-content-between">
+
+                Salary Analysis
+
+                <span class="text-muted">
+
+                    18
+
+                </span>
+
+            </li>
+
+        </ol>
+
+    </div>
+
+</div>
+
+
+
+<!-- Scheduled Reports -->
+
+<div class="card">
+
+    <div class="card-header bg-white border-0 d-flex justify-content-between">
+
+        <h5 class="fw-bold mb-0">
+            Scheduled Reports
+        </h5>
+
+        <a href="#" class="small">
+            View All
+        </a>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="border rounded p-3 mb-3">
+
+            <div class="d-flex justify-content-between">
+
+                <h6 class="fw-semibold mb-1">
+
+                    Weekly Placement Summary
+
+                </h6>
+
+                <span class="badge bg-success">
+
+                    Active
+
+                </span>
+
+            </div>
+
+            <small class="text-muted">
+
+                Every Monday
+
+                <br>
+
+                09:00 AM
+
+            </small>
+
+        </div>
+
+
+        <div class="border rounded p-3 mb-3">
+
+            <div class="d-flex justify-content-between">
+
+                <h6 class="fw-semibold mb-1">
+
+                    Monthly Branch Report
+
+                </h6>
+
+                <span class="badge bg-success">
+
+                    Active
+
+                </span>
+
+            </div>
+
+            <small class="text-muted">
+
+                1st of every month
+
+                <br>
+
+                10:00 AM
+
+            </small>
+
+        </div>
+
+
+        <div class="border rounded p-3 mb-4">
+
+            <div class="d-flex justify-content-between">
+
+                <h6 class="fw-semibold mb-1">
+
+                    Drive Performance
+
+                </h6>
+
+                <span class="badge bg-success">
+
+                    Active
+
+                </span>
+
+            </div>
+
+            <small class="text-muted">
+
+                After every drive
+
+            </small>
+
+        </div>
+
+
+        <button class="btn btn-outline-primary w-100">
+
+            <i class="bi bi-calendar-plus me-2"></i>
+
+            Schedule New Report
+
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+{% endblock %}

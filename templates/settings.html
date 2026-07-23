@@ -1,0 +1,740 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Reports
+{% endblock %}
+
+{% block content %}
+<main class="main-content">
+
+    <!-- ================= HEADER ================= -->
+
+    <section class="dashboard-header d-flex justify-content-between align-items-center mb-4">
+
+        <div class="dashboard-title">
+            <h1 class="fw-bold mb-1">Settings</h1>
+            <p class="text-body-secondary mb-0">
+                Manage your account and application preferences.
+            </p>
+        </div>
+
+        <button class="btn btn-primary">
+            <i class="bi bi-check2-circle me-2"></i>
+            Save Changes
+        </button>
+
+    </section>
+
+
+    <!-- ================= PROFILE + QUICK SETTINGS ================= -->
+
+    <section class="mb-4">
+
+        <div class="row g-4">
+
+            <!-- ================= PROFILE SETTINGS ================= -->
+
+            <div class="col-lg-8">
+
+                <div class="card h-100">
+
+                    <div class="card-header bg-white">
+
+                        <h5 class="fw-bold mb-0">
+                            Profile Settings
+                        </h5>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="row">
+
+                            <!-- Profile Photo -->
+
+                            <div class="col-lg-3 text-center mb-4">
+
+                                <img src="{% static 'images/profile/user1.jpg' %}"
+                                     class="rounded-circle border shadow-sm"
+                                     width="130"
+                                     height="130"
+                                     alt="Profile">
+
+                                <button class="btn btn-outline-primary btn-sm mt-3 w-100">
+                                    <i class="bi bi-camera me-1"></i>
+                                    Change Photo
+                                </button>
+
+                            </div>
+
+                            <!-- Form -->
+
+                            <div class="col-lg-9">
+
+                                <div class="row g-3">
+
+                                    <div class="col-md-6">
+
+                                        <label class="form-label fw-semibold">
+                                            Full Name
+                                        </label>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               value="Placement Officer">
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <label class="form-label fw-semibold">
+                                            Email
+                                        </label>
+
+                                        <input type="email"
+                                               class="form-control"
+                                               value="placement@college.edu">
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <label class="form-label fw-semibold">
+                                            Phone Number
+                                        </label>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               value="+91 9876543210">
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <label class="form-label fw-semibold">
+                                            Designation
+                                        </label>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               value="Placement Officer">
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <label class="form-label fw-semibold">
+                                            Username
+                                        </label>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               value="admin">
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <label class="form-label fw-semibold">
+                                            Department
+                                        </label>
+
+                                        <select class="form-select">
+
+                                            <option>Training & Placement</option>
+                                            <option>Administration</option>
+                                            <option>Faculty</option>
+
+                                        </select>
+
+                                    </div>
+
+                                </div>
+
+                                <hr>
+
+                                <button class="btn btn-outline-primary">
+
+                                    <i class="bi bi-key me-2"></i>
+
+                                    Change Password
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= QUICK SETTINGS ================= -->
+
+            <div class="col-lg-4">
+
+                <div class="card h-100">
+
+                    <div class="card-header bg-white">
+
+                        <h5 class="fw-bold mb-0">
+
+                            Quick Settings
+
+                        </h5>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+
+                            <div>
+
+                                <h6 class="mb-1">Dark Mode</h6>
+
+                                <small class="text-muted">
+                                    Enable dark appearance
+                                </small>
+
+                            </div>
+
+                            <div class="form-check form-switch">
+
+                                <input class="form-check-input"
+                                       type="checkbox">
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+
+                            <div>
+
+                                <h6 class="mb-1">Email Notifications</h6>
+
+                                <small class="text-muted">
+                                    Receive system emails
+                                </small>
+
+                            </div>
+
+                            <div class="form-check form-switch">
+
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       checked>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+
+                            <div>
+
+                                <h6 class="mb-1">Auto Backup</h6>
+
+                                <small class="text-muted">
+                                    Daily database backup
+                                </small>
+
+                            </div>
+
+                            <div class="form-check form-switch">
+
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       checked>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+
+                            <div>
+
+                                <h6 class="mb-1">Recommendations</h6>
+
+                                <small class="text-muted">
+                                    Enable AI suggestions
+                                </small>
+
+                            </div>
+
+                            <div class="form-check form-switch">
+
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       checked>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+
+                                <h6 class="mb-1">Maintenance Mode</h6>
+
+                                <small class="text-muted">
+                                    Disable public access
+                                </small>
+
+                            </div>
+
+                            <div class="form-check form-switch">
+
+                                <input class="form-check-input"
+                                       type="checkbox">
+
+                            </div>
+
+                        </div>
+
+                        <hr>
+
+                        <button class="btn btn-primary w-100">
+
+                            <i class="bi bi-save me-2"></i>
+
+                            Save Quick Settings
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= APPLICATION SETTINGS ================= -->
+
+<section class="mb-4">
+
+    <div class="row g-4">
+
+        <!-- Left Card -->
+
+        <div class="col-lg-8">
+
+            <div class="card h-100">
+
+                <div class="card-header bg-white">
+
+                    <h5 class="fw-bold mb-0">
+                        Application Settings
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+
+                            <label class="form-label fw-semibold">
+                                College Name
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                value="St. Mary's Group of Institutions">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label fw-semibold">
+                                Academic Year
+                            </label>
+
+                            <select class="form-select">
+
+                                <option>2025-26</option>
+                                <option>2026-27</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label fw-semibold">
+                                Placement Season
+                            </label>
+
+                            <select class="form-select">
+
+                                <option>2026</option>
+                                <option>2027</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label fw-semibold">
+                                Default Branch
+                            </label>
+
+                            <select class="form-select">
+
+                                <option>All Branches</option>
+                                <option>CSE</option>
+                                <option>AIML</option>
+                                <option>AIDS</option>
+                                <option>ECE</option>
+                                <option>EEE</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label fw-semibold">
+                                Minimum CGPA
+                            </label>
+
+                            <input
+                                type="number"
+                                class="form-control"
+                                value="7.0">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label fw-semibold">
+                                Default Language
+                            </label>
+
+                            <select class="form-select">
+
+                                <option>English</option>
+                                <option>Hindi</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-12">
+
+                            <label class="form-label fw-semibold">
+                                College Address
+                            </label>
+
+                            <textarea
+                                rows="3"
+                                class="form-control">Hyderabad, Telangana</textarea>
+
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <div class="text-end">
+
+                        <button class="btn btn-primary">
+
+                            <i class="bi bi-save me-2"></i>
+
+                            Save Application Settings
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= NOTIFICATION SETTINGS ================= -->
+
+        <div class="col-lg-4">
+
+            <div class="card h-100">
+
+                <div class="card-header bg-white">
+
+                    <h5 class="fw-bold mb-0">
+
+                        Notification Preferences
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="form-check mb-3">
+
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            checked>
+
+                        <label class="form-check-label">
+
+                            Student Registration
+
+                        </label>
+
+                    </div>
+
+                    <div class="form-check mb-3">
+
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            checked>
+
+                        <label class="form-check-label">
+
+                            Company Registration
+
+                        </label>
+
+                    </div>
+
+                    <div class="form-check mb-3">
+
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            checked>
+
+                        <label class="form-check-label">
+
+                            Upcoming Drives
+
+                        </label>
+
+                    </div>
+
+                    <div class="form-check mb-3">
+
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            checked>
+
+                        <label class="form-check-label">
+
+                            Placement Completed
+
+                        </label>
+
+                    </div>
+
+                    <div class="form-check mb-3">
+
+                        <input
+                            class="form-check-input"
+                            type="checkbox">
+
+                        <label class="form-check-label">
+
+                            Weekly Reports
+
+                        </label>
+
+                    </div>
+
+                    <div class="form-check mb-4">
+
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            checked>
+
+                        <label class="form-check-label">
+
+                            Recommendation Alerts
+
+                        </label>
+
+                    </div>
+
+                    <hr>
+
+                    <button class="btn btn-outline-primary w-100">
+
+                        <i class="bi bi-bell me-2"></i>
+
+                        Save Preferences
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================== -->
+<!-- Danger Zone & System -->
+<!-- ===================== -->
+
+<section class="mb-4">
+    <div class="row g-4">
+
+        <!-- Danger Zone -->
+        <div class="col-lg-6">
+            <div class="card h-100 border-danger">
+
+                <div class="card-header bg-danger-subtle">
+                    <h5 class="mb-0 text-danger fw-bold">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        Danger Zone
+                    </h5>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                        <div>
+                            <h6 class="fw-semibold mb-1">
+                                Reset Placement Data
+                            </h6>
+
+                            <small class="text-muted">
+                                Removes placement statistics and generated reports.
+                            </small>
+                        </div>
+
+                        <button class="btn btn-outline-warning">
+                            Reset Data
+                        </button>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                        <div>
+                            <h6 class="fw-semibold mb-1">
+                                Delete All Records
+                            </h6>
+
+                            <small class="text-muted">
+                                Permanently deletes students, companies and reports.
+                            </small>
+                        </div>
+
+                        <button class="btn btn-danger">
+                            Delete Everything
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- System Information -->
+        <div class="col-lg-6">
+            <div class="card h-100">
+
+                <div class="card-header">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-info-circle-fill me-2"></i>
+                        System Information
+                    </h5>
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-borderless align-middle mb-0">
+
+                        <tr>
+                            <td class="fw-semibold">Application</td>
+                            <td>Campus Placement Analytics</td>
+                        </tr>
+
+                        <tr>
+                            <td class="fw-semibold">Version</td>
+                            <td>v1.0.0</td>
+                        </tr>
+
+                        <tr>
+                            <td class="fw-semibold">Framework</td>
+                            <td>Django + Bootstrap 5</td>
+                        </tr>
+
+                        <tr>
+                            <td class="fw-semibold">Database</td>
+                            <td>SQLite</td>
+                        </tr>
+
+                        <tr>
+                            <td class="fw-semibold">Last Backup</td>
+                            <td>12 July 2026</td>
+                        </tr>
+
+                        <tr>
+                            <td class="fw-semibold">Storage Used</td>
+                            <td>235 MB / 1 GB</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Bottom Save Buttons -->
+
+<section class="mb-5">
+    <div class="card">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-end gap-3 flex-wrap">
+
+                <button class="btn btn-outline-secondary">
+                    Cancel
+                </button>
+
+                <button class="btn btn-primary">
+                    <i class="bi bi-check-circle me-2"></i>
+                    Save Changes
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,279 @@
+{% extends 'base.html' %}
+
+{% load static %}
+<!-- placement Analytics -->
+{% block title%}
+placement Analytics
+{% endblock %}
+
+{% block content %}
+<main class="main-content">
+    <section class="dashboard-header text-start d-flex justify-content-between align-items-center">
+        <div class="dashboard-title">
+                <h1 class="mb-1 fw-bold">Analytics</h1>
+                <p class="mb-4 text-body-secondary">Placement insights and performance overview.</p>
+        </div>
+        <span>
+        <button type="button" class="btn btn-outline-primary">
+            <i class="fas fa-share-square"></i>
+            Export Reports
+        </button>
+        </span>
+    </section>
+
+    <!-- statistics-cards -->
+    <section class="statistics-cards mb-3 ">
+         <h4 class="fw-bold mb-3">Placement Overview</h4>
+                <div class="row g-3">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card h-100" >
+                            <div class="card-body ">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="icons student">
+                                        <i class="bi bi-people-fill  fs-1"></i>
+                                    </div>
+                                    <div class="card-content">
+                                        <h6 class="card-title">Total Placements</h6>
+                                        <p class="fw-bold fs-2 m-0">380</p>
+                                        <p class="card-text">↑ +18 this month</p>
+                                    </div>
+                            </div>
+                             
+                        </div>
+                    </div>
+                </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card h-100" >
+                            <div class="card-body ">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="icons placed  ">
+                                        <i class="bi bi-currency-rupee  fs-1"></i>
+                                    </div>
+                                    <div class="card-content">
+                                        <h6 class="card-title">Average Package</h6>
+                                        <p class="fw-bold fs-2 m-0">6.2 LPA</p>
+                                        <p class="card-text">↑ 0.4 LPA</p>
+                                    </div>
+                            </div>
+                             
+                        </div>
+                    </div>
+                </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card h-100" >
+                            <div class="card-body ">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="icons not-placed text-center ">
+                                        <i class="bi bi-trophy-fill  fs-1"></i>
+                                    </div>
+                                    <div class="card-content">
+                                        <h6 class="card-title">Highest Package</h6>
+                                        <p class="fw-bold fs-2 m-0">18 LPA</p>
+                                        <p class="card-text">Microsoft</p>
+                                    </div>
+                            </div>
+                             
+                        </div>
+                    </div>
+                </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card h-100" >
+                            <div class="card-body ">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="icons cgpa">
+                                        <i class="fas fa-chart-pie"></i>
+                                    </div>
+                                    <div class="card-content">
+                                        <h6 class="card-title">Placement Rate</h6>
+                                        <p class="fw-bold fs-2 m-0">76%</p>
+                                        <p class="card-text">↑ 5% this month</p>
+                                    </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </section>
+
+            <section>
+                <div class="row">
+                    <div class="col-lg-4 col-md-7 col-12 mb-3">
+                        <div class="card h-100">
+                            <h5 class="card-title fs-5 fw-bold p-3 m-0 ">Placement by Branch</h5>
+                            <div class="card-body">
+                                <img src="" alt="Placement by Branch">
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-lg-4 col-md-5 col-12 mb-3">
+                        <div class="card h-100">
+                        <h5 class="card-title fs-5 fw-bold p-3 m-0">Package Distribution</h5>
+                        <div class="card-body">
+                            <img src="" alt="Package Distribution">
+                        </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-12 mb-3">
+                        <div class="card h-100">
+                        <h5 class="card-title fs-5 fw-bold p-3 m-0">Placement Trend (Monthly)</h5>
+                        <div class="card-body">
+                            <img src="" alt="Placement Trend (Monthly)">
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+<!-- ROW 2 -->
+            <section>
+                <div class="row">
+                    <div class="col-lg-5 col-12 mb-3">
+                        <div class="card h-100">
+                            <h5 class="card-title fs-5 fw-bold p-3 m-0 ">Top Companies by Hiring</h5>
+                            <div class="card-body">
+                                <img src="" alt="Companies">
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-lg-4 col-md-7 col-12 mb-3">
+                        <div class="card h-100">
+                            <h6 class="card-title fs-5 fw-bold p-3 m-0">Average Skill Score Of Placed Students</h6>
+                            <div class="card-body d-flex justify-content-between flex-column gap-3 ">
+                                <div class="skill-items">
+                                    <div class="skill-info d-flex justify-content-between ">
+                                        <h4 class="fs-6">Python</h4>
+                                        <span>88%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress python" style="width: 88%;"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-items">
+                                    <div class="skill-info d-flex justify-content-between ">
+                                        <h4 class="fs-6">SQL</h4>
+                                        <span>82%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress sql" style="width: 82%;"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-items">
+                                    <div class="skill-info d-flex justify-content-between ">
+                                        <h4 class="fs-6">DSA</h4>
+                                        <span>91%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress dsa" style="width: 91%;"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-items">
+                                    <div class="skill-info d-flex justify-content-between ">
+                                        <h4 class="fs-6">Communication</h4>
+                                        <span>85%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress communication" style="width: 85%;"></div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline-primary " type="button">View Detailed Analysis</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-5 col-12 mb-3">
+                        <div class="card h-100">
+                        <h5 class="card-Title fs-5 fw-bold p-3 m-0">Key Insights</h5>
+                        <div class="card-body">
+                            <ul class="list-group list-unstyled">
+                                <li class="list-group-item">Highest placement Branch: AIML</li>
+                                <li class="list-group-item">Average Package: 6.2 LPA</li>
+                                <li class="list-group-item">Top Recruiter: TCS</li>
+                                <li class="list-group-item">Highest Package: 18 LPA</li>
+                                <li class="list-group-item">Lowest Placement Branch: ECE</li>
+                                <li class="list-group-item">Students Eligible but Not Placed: 120</li>
+                            </ul>
+                            
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ROW 3 -->
+             <section>
+                <div class="row">
+                    <div class="col-lg-8 col-12 mb-3">
+                        <div class="card h-100">
+                            <h5 class="card-title fs-5 fw-bold p-3 m-0">Upcoming Drives</h5>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table bottom-bodered align-middle">
+                                        <thead>
+                                            <tr>
+                                                <th>Company</th>
+                                                <th>Role</th>
+                                                <th>Date</th>
+                                                <th class="text-nowrap">Eligible Branches</th>
+                                                <th class="text-nowrap">Eligible CGPA</th>
+                                                <th>Status</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                             <tr>
+                                                <td>
+                                                    <img src="{% static 'images/profile/user1.jpg' %}" class="student-photo" alt="">
+                                                </td>
+                                                <td>Python Developer</td>
+                                                <td>20-11-2026</td>
+                                                <td>CSE, AIML, IT, AIDS</td>
+                                                <td>7+</td>
+                                                <td>
+                                                    <span class="skill-chip c-python">upcoming</span>
+                                                </td>
+                                                <td>
+                                                    <div class="d-flex justify-content-center gap-2">
+                                                        <button class="btn btn-sm btn-outline-primary">
+                                                            <i class="fas fa-pen"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-success">
+                                                            <i class="fas fa-eye"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-danger">
+                                                            <i class="fas fa-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-12 mb-3">
+                        <div class="card">
+                            <h5 class="card-title fs-5 fw-bold p-3 m-0">Recent Activities</h5>
+                            <div class="card-body">
+                            <ul class="list-group list-unstyled">
+                                <li class="list-group-item">Highest placement Branch: AIML</li>
+                                <li class="list-group-item">Average Package: 6.2 LPA</li>
+                                <li class="list-group-item">Top Recruiter: TCS</li>
+                                <li class="list-group-item">Highest Packages: 18 LPA</li>
+                                <li class="list-group-item">Lowest Placement Branch: ECE</li>
+                                <li class="list-group-item">Students Eligible but Not Placed: 120</li>
+                            </ul>
+                            
+                        </div>
+                        </div>
+
+                    </div>
+                </div>
+             </section>
+
+            
+
+
+</main>
+{% endblock %}

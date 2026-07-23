@@ -1,0 +1,24 @@
+.report-total{
+    background:#f3e8ff;
+    color:#7c3aed;
+}
+
+.report-generated{
+    background:#dbeafe;
+    color:#2563eb;
+}
+
+.report-download{
+    background:#dcfce7;
+    color:#16a34a;
+}
+
+.report-view{
+    background:#ffedd5;
+    color:#ea580c;
+}
+
+.report-schedule{
+    background:#fee2e2;
+    color:#ef4444;
+}

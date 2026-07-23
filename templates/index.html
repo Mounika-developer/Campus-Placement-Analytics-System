@@ -1,0 +1,511 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Placement Analytics</title>
+    <link rel="icon" type="image/webp" href="{% static 'images/logo.webp' %}">
+    <link rel="stylesheet" href="{%static 'CSS/style.css'%}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Navbar -->
+     <nav class="navbar navbar-dark fixed-top">
+
+    <div class="container-fluid  d-flex justify-content-between align-items-center">
+
+        <!-- Left Section -->
+        <div class="d-flex align-items-center gap-2 gap-lg-3">
+
+            <!-- Sidebar Toggle -->
+            <button class="btn btn-outline-light" id="sidebarToggle">
+                <i class="bi bi-list fs-4"></i>
+            </button>
+
+            <!-- Logo -->
+            <a href="#" class="navbar-brand d-flex align-items-center text-decoration-none">
+
+                <img src="{% static 'images/logo.webp' %}"
+                     alt="Logo"
+                     class="logo-img">
+
+                <div class="ms-2 ms-lg-3">
+                    <!-- Desktop Title -->
+                     <div class="d-none d-lg-block">
+                        <h5 class="fw-bold mb-0">CAMPUS PLACEMENT</h5>
+                        <small>ANALYTICS SYSTEM</small>
+                    </div>
+                    
+                    <!-- Tablet + Mobile Title -->
+                     <div class="d-lg-none">
+                        <h5 class="fw-bold mb-0">CPAS</h5>
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+        <!-- Right Section -->
+        <div class="d-flex align-items-center gap-3">
+
+            <!-- Notification -->
+
+            <button class="btn btn-outline-light border-0 position-relative">
+
+                <i class="bi bi-bell fs-3"></i>
+
+            </button>
+
+            <!-- User -->
+
+            <div class="dropdown">
+
+                <button
+                    class="btn btn-outline-light dropdown-toggle d-flex align-items-center gap-2 border-0"
+                    data-bs-toggle="dropdown"
+                >
+
+                   <img src="{% static 'images/profile/user1.jpg' %}" class="profile" alt="user">
+
+                    <span class="d-none d-lg-inline">Admin</span>
+
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
+
+                    <li>
+                        <a class="dropdown-item" href="#">
+                            <i class="bi bi-person me-2"></i>
+                            Profile
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item" href="#">
+                            <i class="bi bi-gear me-2"></i>
+                            Settings
+                        </a>
+                    </li>
+
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item text-danger" href="#">
+                            <i class="bi bi-box-arrow-right me-2"></i>
+                            Logout
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    </nav>
+
+    <div class="dashboard-wrapper">
+
+        <!-- Sidebar -->
+        <div class="sidebar d-flex flex-column">
+
+            <div class="sidebar-header p-3 border-bottom mb-2 text-center">
+                
+                    <img class="profile" src="{% static 'images/profile/user1.jpg' %}" alt="">
+                
+                <div class="welcome-text">
+                    <h5 class="fw-bold mb-1">Welcome Back, Admin</h5>
+                    <p class="small">Have a productive day! 😊</p>
+                </div>
+
+            </div>
+
+            <div class="sidebar-menu p-2 flex-grow-1">
+                <nav>
+                    <ul class="list-unstyled nav flex-column">
+                        <li class="nav-item">
+                            <a href="{%  url 'home' %}"  class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %} d-flex align-items-center  gap-3 w-100 px-3 py-2">
+                                <i class="bi bi-speedometer2"></i>
+                                <span class="menu-text">Dashboard</span></a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'students' %}" class="nav-link {% if request.resolver_match.url_name == 'students' %}active{% endif %}  d-flex align-items-center  gap-3 w-100 px-3 py-2">
+                                <i class="bi bi-people-fill "></i>
+                                <span class="menu-text">Students</span></a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'companies' %}" class="nav-link {% if request.resolver_match.url_name == 'companies' %}active{% endif %}  d-flex align-items-center  gap-3 w-100 px-3 py-2  ">
+                                <i class="bi bi-buildings"></i>
+                                <span class="menu-text">Companies</span></a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'analytics' %}" class="nav-link {% if request.resolver_match.url_name == 'analytics' %}active{% endif %}  d-flex align-items-center  gap-3 w-100 px-3 py-2  ">
+                                <i class="bi bi-bar-chart-line-fill"></i>
+                                <span class="menu-text">Analytics</span></a>
+                        </li>
+                        
+                        <li class="nav-item">
+                            <a href="{% url 'recommendations' %}" class="nav-link {% if request.resolver_match.url_name == 'recommendations' %}active{% endif %}  d-flex align-items-center  gap-3 w-100 px-3 py-2 ">
+                                <i class="bi bi-lightbulb"></i>
+                                <span class="menu-text">Recommendations</span></a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'reports' %}" class="nav-link {% if request.resolver_match.url_name == 'reports' %}active{% endif %}  d-flex align-items-center  gap-3 w-100 px-3 py-2 ">
+                                <i class="bi bi-file-earmark-bar-graph" ></i>
+                                <span class="menu-text">Reports</span></a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'settings' %}" class="nav-link {% if request.resolver_match.url_name == 'settings' %}active{% endif %}  d-flex align-items-center  gap-3 w-100 px-3 py-2 ">
+                                <i class="bi bi-gear"></i>
+                                <span class="menu-text">Settings</span></a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'about' %}" class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}  d-flex align-items-center  gap-3 w-100 px-3 py-2 ">
+                                <i class="bi bi-info-circle"></i>
+                                <span class="menu-text">About</span></a>
+                        </li>
+
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer p-2">
+                <ul class="list-unstyled nav flex-column">
+                <li class="nav-item mb-3">
+                            <a href="" class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %} d-flex align-items-center  gap-3 w-100 px-3 py-3 ">
+                                <i class="bi bi-box-arrow-right rounded "></i>
+                                <span class="menu-text">Logout</span></a>
+                </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+         <main class="main-content">
+            <section class="dashboard-header text-start">
+                <h1 class="mb-1 fw-bold">Dashboard</h1>
+                <p class="mb-1 fs-3">Welcome back, Admin👋</p>
+                <p class="mb-4 text-body-secondary">Manage your placement activities efficiently.</p>
+            </section>
+
+            <section class="statistics-cards">
+
+                <div class="row g-3">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card h-100" >
+                            <div class="card-body ">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="icons student d-flex align-items-center justify-content-center ">
+                                        <i class="bi bi-people-fill  fs-1"></i>
+                                    </div>
+                                    <div class="card-content">
+                                        <h6 class="card-title">Total Students</h6>
+                                        <p class="fw-bold fs-2 m-0">500</p>
+                                        <p class="card-text">↑ +25 this month</p>
+                                    </div>
+                            </div>
+                             
+                        </div>
+                    </div>
+                </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card h-100" >
+                            <div class="card-body ">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="icons placed d-flex align-items-center justify-content-center ">
+                                        <i class="bi bi-check-circle-fill  fs-1"></i>
+                                    </div>
+                                    <div class="card-content">
+                                        <h6 class="card-title">Placed Students</h6>
+                                        <p class="fw-bold fs-2 m-0">380</p>
+                                        <p class="card-text">76% placement</p>
+                                    </div>
+                            </div>
+                             
+                        </div>
+                    </div>
+                </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card h-100" >
+                            <div class="card-body ">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="icons not-placed d-flex align-items-center justify-content-center ">
+                                        <i class="bi bi-person-fill  fs-1"></i>
+                                    </div>
+                                    <div class="card-content">
+                                        <h6 class="card-title">Not Placed Students</h6>
+                                        <p class="fw-bold fs-2 m-0">120</p>
+                                        <p class="card-text">25% Not Placed</p>
+                                    </div>
+                            </div>
+                             
+                        </div>
+                    </div>
+                </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card h-100" >
+                            <div class="card-body ">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="icons companies d-flex align-items-center justify-content-center ">
+                                        <i class="bi bi-building-fill  fs-1"></i>
+                                    </div>
+                                    <div class="card-content">
+                                        <h6 class="card-title">Companies Visited</h6>
+                                        <p class="fw-bold fs-2 m-0">18</p>
+                                        <p class="card-text">This Placement Season</p>
+                                    </div>
+                            </div>
+                             
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </section>
+<!-- Placement Analysis And Recent Activities -->
+            <section class="analytics-section mt-4">
+                    <div class="row g-4">
+                        <div class="col-lg-8 col-12">
+                            <div class="card h-100">
+                                <div class="card-header d-flex  justify-content-between p-2">
+                                    <h5 class="mb-0 fw-semibold">
+                                        Placement Analysis
+                                    </h5>
+                                     <div class="dropdown">
+                                        <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                             2026
+                                            </button>
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item" href="#">2025</a></li>
+                                                <li><a class="dropdown-item" href="#">2024</a></li>
+                                                <li><a class="dropdown-item" href="#">2023</a></li>
+                                            </ul>
+                                        </div>
+                                </div>
+                                <div class="card-body d-flex align-items-center justify-content-center">
+                                    <img class="img-fluid placement-img" src="{% static 'images/charts/placement_A.jpg'%}" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Recent Activities  -->
+                        <div class="col-lg-4 col-12">
+                            <div class="card h-100">
+                                <h5 class="card-header text-center">Recent Activities</h5>
+                                <div class="card-body p-3">
+                                    <ul class="list-group list-unstyled gap-2">
+                                        <li class="list-group-item">
+                                            <i class="bi bi-person-fill"></i>
+                                                <span>Student Placed</span>
+                                                <p>5 mins ago</p>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <i class="bi bi-building-fill"></i>
+                                            <span>New Company added</span>
+                                            <p>56 mins ago</p>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <i class="bi bi-file-earmark-bar-graph"></i>
+                                            <span>report generated</span>
+                                            <p>2 hrs ago</p>
+                                        </li>
+                                        
+                                        <li class="list-group-item">
+                                            <i class="bi bi-pencil-square"></i>
+                                            <span>Profile updated</span>
+                                            <p>today</p>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <i class="bi bi-person-x-fill"></i>
+                                            <span>Student Deleted</span>
+                                            <p>2 days ago</p>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </section>
+
+            <section class="mt-4">
+                <div class="row">
+                    <div class="col-lg-4 col-md-6 col-12 mb-3">
+                        <div class="card h-100">
+                            <h5 class="card-title fs-5 fw-bold p-3 m-0">
+                                Top Recruiting Companies
+                            </h5>
+                            <div class="card-body d-flex flex-column align-items-center justify-content-between">
+                                <div class="table-responsive">
+                                <table class="table table-bordered  table-hover  text-center">
+                                    <thead>
+                                        <tr>
+                                            <th>Company</th>
+                                            <th>Students Hired</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        <tr>
+                                            <td>TCS</td>
+                                            <td>35</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Infosys</td>
+                                            <td>28</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Wipro</td>
+                                            <td>22</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Accenture</td>
+                                            <td>20</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Cognizant</td>
+                                            <td>18</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                </div>
+                                <button class="btn btn-outline-primary" type="button">View All Companies</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-12 mb-3">
+                        <div class="card h-100">
+                            <h6 class="card-title fs-5 fw-bold p-3 m-0">Average Skill Score Of Placed Students</h6>
+                            <div class="card-body d-flex justify-content-between flex-column gap-3 ">
+                                <div class="skill-items">
+                                    <div class="skill-info d-flex justify-content-between ">
+                                        <h4 class="fs-6">Python</h4>
+                                        <span>88%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress python" style="width: 88%;"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-items">
+                                    <div class="skill-info d-flex justify-content-between ">
+                                        <h4 class="fs-6">SQL</h4>
+                                        <span>82%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress sql" style="width: 82%;"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-items">
+                                    <div class="skill-info d-flex justify-content-between ">
+                                        <h4 class="fs-6">DSA</h4>
+                                        <span>91%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress dsa" style="width: 91%;"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-items">
+                                    <div class="skill-info d-flex justify-content-between ">
+                                        <h4 class="fs-6">Communication</h4>
+                                        <span>85%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress communication" style="width: 85%;"></div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline-primary " type="button">View Detailed Analysis</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-12 mb-3">
+                        <div class="card h-100">
+                            <h4 class="card-title fs-5 fw-bold p-3 m-0">Students Needing Improvement</h4>
+                            <div class="card-body ">
+                                <div class="table-responsive mb-3">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Student Name</th>
+                                            <th>Branch</th>
+                                            <th>Issues</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Rahul Kumar</td>
+                                            <td>ECE</td>
+                                            <td>
+                                                <span class="badge text-bg-danger">DSA, Communication</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Sneha Reddy</td>
+                                            <td>CSE</td>
+                                            <td>
+                                                <span class="badge text-bg-danger">DSA</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Aman Verma</td>
+                                            <td>AIML</td>
+                                            <td>
+                                                <span class="badge text-bg-danger">Intrenships</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Pooja Sharma</td>
+                                            <td>IT</td>
+                                            <td>
+                                                <span class="badge text-bg-danger">Communication</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                </div>
+                                <div class="d-flex justify-content-center align-items-center m-0" style="width: 100%;">
+                                <button type="button" class="btn btn-outline-primary">View All Students</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+    
+    </div>
+
+    <footer class="footer">
+    <div class="container-fluid">
+        <div class="row align-items-center gy-2">
+
+            <div class="col-lg-4 text-center text-lg-start">
+                <p class="mb-0">
+                    © 2026 <strong>Campus Placement Analytics System</strong>
+                </p>
+            </div>
+
+            <div class="col-lg-4 text-center">
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Terms</a>
+                <a href="#" class="footer-link">Help</a>
+            </div>
+
+            <div class="col-lg-4 text-center text-lg-end">
+                Version 1.0
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+
+      <script src="{% static 'js/index.js'%}"></script>
+</body>
+</html>
